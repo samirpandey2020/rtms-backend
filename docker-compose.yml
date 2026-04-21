@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: .
+    container_name: rtns-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PROJECT_NAME=Real-Time Notification Service
+      - DATABASE_URL=sqlite+aiosqlite:///./notifications.db
+      - REDIS_URL=redis://redis:6379/0
+    restart: always
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: rtns-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+volumes:
+  sqlite_data:
